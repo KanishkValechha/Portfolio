@@ -4,24 +4,24 @@ import {
   setResponseStatus,
 } from '@tanstack/react-start/server'
 import { getPullRequests } from '#/lib/pull-requests.server'
-import type { PullRequest } from '#/types'
+import type { PullRequestPage } from '#/types'
 
 const TIMEOUT_MS = 5000
 
-/** Null means that no list is available, and the page shows the pinned ones. */
+/** Null means that GitHub and the caches had no answer. */
 export const loadPullRequests = createIsomorphicFn()
-  .server(async () => {
-    const { pullRequests, status } = await getPullRequests()
+  .server(async (page: number) => {
+    const { result, status } = await getPullRequests(page)
     setResponseStatus(status)
-    return pullRequests
+    return result
   })
-  .client(async (): Promise<PullRequest[] | null> => {
+  .client(async (page: number): Promise<PullRequestPage | null> => {
     try {
-      const response = await fetch('/api/pull-requests', {
+      const response = await fetch(`/api/pull-requests/${page}`, {
         signal: AbortSignal.timeout(TIMEOUT_MS),
       })
-      const body = await response.json()
-      return Array.isArray(body) ? body : null
+      const result = await response.json()
+      return result?.pullRequests ? result : null
     } catch {
       return null
     }

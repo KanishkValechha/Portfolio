@@ -1,10 +1,10 @@
-import type { PullRequest } from '#/types'
+import type { PullRequestPage } from '#/types'
 
 const SEARCH_URL = 'https://api.github.com/search/issues'
 const SEARCH = 'author:KanishkValechha type:pr is:public -user:KanishkValechha'
 const PAGE_SIZE = 100
 /** GitHub returns the first 1,000 results of a search at most. */
-const MAX_PAGES = 10
+export const MAX_PAGES = 10
 const TIMEOUT_MS = 3000
 
 interface SearchResults {
@@ -20,33 +20,47 @@ interface SearchResults {
 }
 
 /**
- * Pull requests to other people's repositories, newest first. Throws unless
- * GitHub returns the full list.
+ * A page of pull requests to other people's repositories, newest first. The
+ * first page also has the pinned ones, however old they are. Throws unless
+ * GitHub returns the full page.
  */
 export async function fetchPullRequests(
+  page: number,
+  pinnedUrls: string[],
   token?: string,
-): Promise<PullRequest[]> {
+): Promise<PullRequestPage> {
   const signal = AbortSignal.timeout(TIMEOUT_MS)
-  const firstPage = await searchPage(1, signal, token)
-  const pageCount = Math.min(
-    Math.ceil(firstPage.total_count / PAGE_SIZE),
-    MAX_PAGES,
-  )
-  const otherPages = await Promise.all(
-    Array.from({ length: Math.max(pageCount - 1, 0) }, (_, index) =>
-      searchPage(index + 2, signal, token),
-    ),
-  )
-  const items = [firstPage, ...otherPages].flatMap((page) => page.items)
+  const { items, total_count } = await searchPage(page, signal, token)
+  const pageCount = Math.min(Math.ceil(total_count / PAGE_SIZE), MAX_PAGES)
 
-  // The pinned pull requests always match, so no results means a bad answer.
-  if (items.length === 0) throw new Error('GitHub returned no pull requests')
+  if (page === 1) {
+    // The pinned pull requests always match, so no results means a bad answer.
+    if (items.length === 0) throw new Error('GitHub returned no pull requests')
 
-  return items.map((item) => ({
-    title: tidyTitle(item.title),
-    url: item.html_url,
-    status: item.pull_request.merged_at ? 'merged' : item.state,
-  }))
+    const isMissing = pinnedUrls.some(
+      (url) => !items.some((item) => item.html_url === url),
+    )
+    if (isMissing) {
+      const otherPages = await Promise.all(
+        Array.from({ length: pageCount - 1 }, (_, index) =>
+          searchPage(index + 2, signal, token),
+        ),
+      )
+      const olderItems = otherPages.flatMap((otherPage) => otherPage.items)
+      items.push(
+        ...olderItems.filter((item) => pinnedUrls.includes(item.html_url)),
+      )
+    }
+  }
+
+  return {
+    pullRequests: items.map((item) => ({
+      title: tidyTitle(item.title),
+      url: item.html_url,
+      status: item.pull_request.merged_at ? 'merged' : item.state,
+    })),
+    hasMore: page < pageCount,
+  }
 }
 
 async function searchPage(

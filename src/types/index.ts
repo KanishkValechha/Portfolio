@@ -41,3 +41,8 @@ export interface PullRequest {
   url: string
   status: 'merged' | 'open' | 'closed'
 }
+
+export interface PullRequestPage {
+  pullRequests: PullRequest[]
+  hasMore: boolean
+}

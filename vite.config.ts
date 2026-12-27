@@ -7,6 +7,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
+import { pinnedPullRequests } from './src/lib/constants/open-source'
 import { fetchPullRequests } from './src/lib/github'
 
 /** Vercel keeps a page for ten minutes, then rebuilds it on the next visit. */
@@ -16,7 +17,11 @@ const refreshed = {
 
 async function pullRequestsAtBuild() {
   try {
-    return await fetchPullRequests(process.env.GITHUB_TOKEN)
+    return await fetchPullRequests(
+      1,
+      pinnedPullRequests.map(({ url }) => url),
+      process.env.GITHUB_TOKEN,
+    )
   } catch (error) {
     console.warn('Building without a list of pull requests:', error)
     return null
@@ -52,7 +57,7 @@ const config = defineConfig(async ({ command }) => ({
         '/skills': { redirect: { to: '/', status: 308 } },
         '/contact': { redirect: { to: '/', status: 308 } },
         '/open-source': refreshed,
-        '/api/pull-requests': refreshed,
+        '/api/pull-requests/**': refreshed,
       },
     }),
     tsconfigPaths({ projects: ['./tsconfig.json'] }),

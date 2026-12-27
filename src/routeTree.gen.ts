@@ -13,7 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as OpenSourceRouteImport } from './routes/open-source'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ReferrushRouteImport } from './routes/referrush'
-import { Route as ApiPullRequestsRouteImport } from './routes/api/pull-requests'
+import { Route as ApiPullRequestsPageRouteImport } from './routes/api/pull-requests.$page'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,9 +35,9 @@ const ReferrushRoute = ReferrushRouteImport.update({
   path: '/referrush',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPullRequestsRoute = ApiPullRequestsRouteImport.update({
-  id: '/api/pull-requests',
-  path: '/api/pull-requests',
+const ApiPullRequestsPageRoute = ApiPullRequestsPageRouteImport.update({
+  id: '/api/pull-requests/$page',
+  path: '/api/pull-requests/$page',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -46,14 +46,14 @@ export interface FileRoutesByFullPath {
   '/open-source': typeof OpenSourceRoute
   '/projects': typeof ProjectsRoute
   '/referrush': typeof ReferrushRoute
-  '/api/pull-requests': typeof ApiPullRequestsRoute
+  '/api/pull-requests/$page': typeof ApiPullRequestsPageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/open-source': typeof OpenSourceRoute
   '/projects': typeof ProjectsRoute
   '/referrush': typeof ReferrushRoute
-  '/api/pull-requests': typeof ApiPullRequestsRoute
+  '/api/pull-requests/$page': typeof ApiPullRequestsPageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,7 +61,7 @@ export interface FileRoutesById {
   '/open-source': typeof OpenSourceRoute
   '/projects': typeof ProjectsRoute
   '/referrush': typeof ReferrushRoute
-  '/api/pull-requests': typeof ApiPullRequestsRoute
+  '/api/pull-requests/$page': typeof ApiPullRequestsPageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -70,16 +70,21 @@ export interface FileRouteTypes {
     | '/open-source'
     | '/projects'
     | '/referrush'
-    | '/api/pull-requests'
+    | '/api/pull-requests/$page'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/open-source' | '/projects' | '/referrush' | '/api/pull-requests'
+  to:
+    | '/'
+    | '/open-source'
+    | '/projects'
+    | '/referrush'
+    | '/api/pull-requests/$page'
   id:
     | '__root__'
     | '/'
     | '/open-source'
     | '/projects'
     | '/referrush'
-    | '/api/pull-requests'
+    | '/api/pull-requests/$page'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -87,7 +92,7 @@ export interface RootRouteChildren {
   OpenSourceRoute: typeof OpenSourceRoute
   ProjectsRoute: typeof ProjectsRoute
   ReferrushRoute: typeof ReferrushRoute
-  ApiPullRequestsRoute: typeof ApiPullRequestsRoute
+  ApiPullRequestsPageRoute: typeof ApiPullRequestsPageRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -120,11 +125,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReferrushRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/pull-requests': {
-      id: '/api/pull-requests'
-      path: '/api/pull-requests'
-      fullPath: '/api/pull-requests'
-      preLoaderRoute: typeof ApiPullRequestsRouteImport
+    '/api/pull-requests/$page': {
+      id: '/api/pull-requests/$page'
+      path: '/api/pull-requests/$page'
+      fullPath: '/api/pull-requests/$page'
+      preLoaderRoute: typeof ApiPullRequestsPageRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -135,7 +140,7 @@ const rootRouteChildren: RootRouteChildren = {
   OpenSourceRoute: OpenSourceRoute,
   ProjectsRoute: ProjectsRoute,
   ReferrushRoute: ReferrushRoute,
-  ApiPullRequestsRoute: ApiPullRequestsRoute,
+  ApiPullRequestsPageRoute: ApiPullRequestsPageRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

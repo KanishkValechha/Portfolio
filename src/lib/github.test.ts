@@ -38,7 +38,9 @@ test('reads the title, link and status of each pull request', async () => {
     ]),
   )
 
-  expect(await fetchPullRequests()).toEqual([
+  const { pullRequests, hasMore } = await fetchPullRequests(1, [])
+  expect(hasMore).toBe(false)
+  expect(pullRequests).toEqual([
     {
       title: 'Keep pull request 3',
       url: 'https://github.com/someone/project/pull/3',
@@ -51,7 +53,7 @@ test('reads the title, link and status of each pull request', async () => {
 
 test('only asks for public pull requests, even with a token', async () => {
   github.mockResolvedValueOnce(results([item(1)]))
-  await fetchPullRequests('secret')
+  await fetchPullRequests(1, [], 'secret')
 
   const [url, options] = github.mock.calls[0]
   expect(new URL(String(url)).searchParams.get('q')).toContain('is:public')
@@ -63,18 +65,38 @@ test('carries on without a token that GitHub refuses', async () => {
     .mockResolvedValueOnce(new Response('{}', { status: 401 }))
     .mockResolvedValueOnce(results([item(1)]))
 
-  expect(await fetchPullRequests('expired')).toHaveLength(1)
+  const { pullRequests } = await fetchPullRequests(1, [], 'expired')
+  expect(pullRequests).toHaveLength(1)
   expect(github.mock.calls[1][1]?.headers).not.toHaveProperty('Authorization')
 })
 
-test('loads every page, in order', async () => {
+function pagedResults() {
   github.mockImplementation(async (url) => {
     const page = Number(new URL(String(url)).searchParams.get('page'))
     return results([item(page)], { total_count: 201 })
   })
+}
 
-  const urls = (await fetchPullRequests()).map(({ url }) => url.at(-1))
-  expect(urls).toEqual(['1', '2', '3'])
+test('fetches one page at a time, and says when there are more', async () => {
+  pagedResults()
+
+  expect(await fetchPullRequests(2, [])).toMatchObject({
+    pullRequests: [{ title: 'Keep pull request 2' }],
+    hasMore: true,
+  })
+  expect(await fetchPullRequests(3, [])).toMatchObject({ hasMore: false })
+  expect(github).toHaveBeenCalledTimes(2)
+})
+
+test('finds a pinned pull request on a later page', async () => {
+  pagedResults()
+  const pinnedUrl = item(3).html_url
+
+  const { pullRequests } = await fetchPullRequests(1, [pinnedUrl])
+  expect(pullRequests.map(({ url }) => url)).toEqual([
+    item(1).html_url,
+    pinnedUrl,
+  ])
 })
 
 test.each([
@@ -83,7 +105,7 @@ test.each([
   ['part of the list', () => results([item(1)], { incomplete_results: true })],
 ])('throws on %s', async (_, response) => {
   github.mockResolvedValueOnce(response())
-  await expect(fetchPullRequests()).rejects.toThrow('GitHub returned')
+  await expect(fetchPullRequests(1, [])).rejects.toThrow('GitHub returned')
 })
 
 test('gives up when GitHub is slow', async () => {
@@ -95,7 +117,7 @@ test('gives up when GitHub is slow', async () => {
     return results([item(1)])
   })
 
-  await expect(fetchPullRequests()).rejects.toThrow('Timed out')
+  await expect(fetchPullRequests(1, [])).rejects.toThrow('Timed out')
   timeout.mockRestore()
 })
 

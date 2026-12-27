@@ -4,19 +4,22 @@ import {
   PullRequestList,
   PullRequestLists,
 } from '#/components/pull-request-list'
+import { useMorePullRequests } from '#/hooks/use-more-pull-requests'
 import { pageTitle } from '#/lib/constants'
 import { pinnedPullRequests } from '#/lib/constants/open-source'
 import { applyLoaderStatus, loadPullRequests } from '#/lib/pull-requests'
 
 export const Route = createFileRoute('/open-source')({
   server: { middleware: [applyLoaderStatus] },
-  loader: () => loadPullRequests(),
+  loader: () => loadPullRequests(1),
   head: () => ({ meta: [{ title: pageTitle('Open source') }] }),
   component: OpenSourcePage,
 })
 
 function OpenSourcePage() {
-  const pullRequests = Route.useLoaderData() ?? []
+  const { pullRequests, pageCount, loadMore } = useMorePullRequests(
+    Route.useLoaderData(),
+  )
   const pinned = pinnedPullRequests.map(({ title, detail, figure, url }) => ({
     title,
     url,
@@ -40,7 +43,12 @@ function OpenSourcePage() {
       <PullRequestLists>
         <PullRequestList title="Pinned pull requests" pullRequests={pinned} />
         {recent.length > 0 && (
-          <PullRequestList title="Recent pull requests" pullRequests={recent} />
+          <PullRequestList
+            title="Recent pull requests"
+            pullRequests={recent}
+            pageCount={pageCount}
+            loadMore={loadMore}
+          />
         )}
       </PullRequestLists>
     </DetailPage>
