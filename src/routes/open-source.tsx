@@ -1,10 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import DetailPage from '#/components/detail-page'
 import FactList from '#/components/fact-list'
-import PullRequestStatus from '#/components/pull-request-status'
+import PullRequestNumber from '#/components/pull-request-number'
 import RecentPullRequests from '#/components/recent-pull-requests'
 import { pageTitle } from '#/lib/constants'
 import { pinnedPullRequests } from '#/lib/constants/open-source'
+import { repoName } from '#/lib/github'
 import { applyLoaderStatus, loadPullRequests } from '#/lib/pull-requests'
 
 export const Route = createFileRoute('/open-source')({
@@ -23,10 +24,13 @@ function OpenSourcePage() {
   const pinned = pinnedPullRequests.map((fact) => ({
     ...fact,
     note: (
-      <PullRequestStatus
-        url={fact.url}
-        status={pullRequests.find(({ url }) => url === fact.url)?.status}
-      />
+      <>
+        <PullRequestNumber
+          url={fact.url}
+          status={pullRequests.find(({ url }) => url === fact.url)?.status}
+        />{' '}
+        {repoName(fact.url)}
+      </>
     ),
   }))
 

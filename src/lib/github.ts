@@ -90,3 +90,9 @@ export function tidyTitle(title: string) {
     return word[0].toUpperCase() + word.slice(1)
   })
 }
+
+/** The repository's name, or its owner's when the name is only "www". */
+export function repoName(pullRequestUrl: string) {
+  const [, owner, name] = new URL(pullRequestUrl).pathname.split('/')
+  return name === 'www' ? owner : name
+}

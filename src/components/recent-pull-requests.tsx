@@ -1,5 +1,6 @@
 import ExternalLink from '#/components/external-link'
-import PullRequestStatus from '#/components/pull-request-status'
+import PullRequestNumber from '#/components/pull-request-number'
+import { repoName } from '#/lib/github'
 import type { PullRequest } from '#/types'
 
 /**
@@ -12,21 +13,26 @@ export default function RecentPullRequests({
   pullRequests: PullRequest[]
 }) {
   return (
-    <section className="mt-(--recent-top) pb-(--recent-top) md:col-span-full md:grid md:grid-cols-subgrid">
-      <h2 className="text-label text-soft md:text-right">Recent</h2>
-      <ul className="md:col-span-full md:grid md:grid-cols-subgrid">
+    <section className="mt-(--recent-top) pb-(--recent-top) text-left max-md:grid max-md:grid-cols-[auto_1fr] max-md:gap-x-4 md:col-span-full md:grid md:grid-cols-subgrid">
+      <h2 className="text-label text-soft max-md:col-span-full max-md:text-center md:text-right">
+        Recent
+      </h2>
+      <ul className="col-span-full grid grid-cols-subgrid">
         {pullRequests.map(({ title, url, status }) => (
           <li
             key={url}
-            className="mt-3.5 md:col-span-full md:grid md:grid-cols-subgrid md:items-baseline"
+            className="col-span-full mt-3 grid grid-cols-subgrid items-baseline"
           >
-            <p className="text-balance md:col-start-2 md:-mr-7 md:text-pretty md:contain-inline-size lg:-mr-24">
+            <span className="text-right text-[0.9375rem]">
+              <PullRequestNumber url={url} status={status} />
+            </span>
+            <p className="text-soft text-pretty contain-inline-size md:-mr-7 lg:-mr-40">
               <ExternalLink href={url} className="text-link">
                 {title}
-              </ExternalLink>
-            </p>
-            <p className="text-soft text-[0.9375rem] md:col-start-1 md:row-start-1 md:-ml-7 md:text-right md:contain-inline-size">
-              <PullRequestStatus url={url} status={status} />
+              </ExternalLink>{' '}
+              <span className="ml-1 text-[0.9375rem] whitespace-nowrap">
+                {repoName(url)}
+              </span>
             </p>
           </li>
         ))}

@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest'
-import { fetchPullRequests, tidyTitle } from './github'
+import { fetchPullRequests, repoName, tidyTitle } from './github'
 
 const github = vi.spyOn(globalThis, 'fetch')
 
@@ -107,4 +107,9 @@ test.each([
   ['Sidebar media card: mute your mic', 'Sidebar media card: mute your mic'],
 ])('tidies "%s"', (title, tidied) => {
   expect(tidyTitle(title)).toBe(tidied)
+})
+
+test('names the repository, or its owner when the name says nothing', () => {
+  expect(repoName('https://github.com/CapSoftware/Cap/pull/1')).toBe('Cap')
+  expect(repoName('https://github.com/sugarlabs/www/pull/1')).toBe('sugarlabs')
 })
