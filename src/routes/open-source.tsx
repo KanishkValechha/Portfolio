@@ -37,13 +37,10 @@ function OpenSourcePage() {
 
   return (
     <DetailPage title="Open source">
-      <p className="text-soft mt-1 text-center md:mt-3">
-        Pull requests I've made to other people's projects
-      </p>
       <PullRequestLists>
-        <PullRequestList title="Pinned" pullRequests={pinned} />
+        <PullRequestList title="Pinned pull requests" pullRequests={pinned} />
         {recent.length > 0 && (
-          <PullRequestList title="Recent" pullRequests={recent} />
+          <PullRequestList title="Recent pull requests" pullRequests={recent} />
         )}
       </PullRequestLists>
     </DetailPage>
