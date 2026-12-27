@@ -1,7 +1,12 @@
+import { useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import ExternalLink from '#/components/external-link'
 import { repoName } from '#/lib/github'
 import type { PullRequest } from '#/types'
+
+const FIRST_COUNT = 10
+const MORE_COUNT = 20
 
 const statusColors = {
   open: 'text-open',
@@ -30,11 +35,21 @@ interface PullRequestListProps {
 }
 
 export function PullRequestList({ title, pullRequests }: PullRequestListProps) {
+  const [visibleCount, setVisibleCount] = useState(FIRST_COUNT)
+  const list = useRef<HTMLUListElement>(null)
+
+  function loadMore() {
+    flushSync(() => setVisibleCount(visibleCount + MORE_COUNT))
+    // Keyboard users carry on from the first new one, as the button may be gone.
+    const firstNew = list.current?.children[visibleCount]
+    firstNew?.querySelector('a')?.focus({ preventScroll: true })
+  }
+
   return (
     <section className="col-span-full grid grid-cols-subgrid not-first:mt-(--lists-gap)">
       <h2 className="text-label text-soft col-span-full mb-1.5">{title}</h2>
-      <ul className="col-span-full grid grid-cols-subgrid">
-        {pullRequests.map((pullRequest) => (
+      <ul ref={list} className="col-span-full grid grid-cols-subgrid">
+        {pullRequests.slice(0, visibleCount).map((pullRequest) => (
           <li
             key={pullRequest.url}
             className="col-span-full grid grid-cols-subgrid"
@@ -43,6 +58,15 @@ export function PullRequestList({ title, pullRequests }: PullRequestListProps) {
           </li>
         ))}
       </ul>
+      {pullRequests.length > visibleCount && (
+        <button
+          type="button"
+          onClick={loadMore}
+          className="text-soft hover:text-ink col-start-2 min-h-11 justify-self-start transition-colors"
+        >
+          Load more
+        </button>
+      )}
     </section>
   )
 }
