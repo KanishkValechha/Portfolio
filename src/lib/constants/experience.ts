@@ -26,7 +26,13 @@ export const internships: Internship[] = [
 
 export const referRushWork: Work[] = [
   {
-    title: 'Payouts and wallets',
+    title: 'Affiliate portal',
+    tools: 'Next.js, React',
+    detail: 'Built the first version, later',
+    figure: 'cut its JS by 40%',
+  },
+  {
+    title: 'Payouts',
     tools: 'Razorpay, Node.js',
     detail: 'To UPI and bank accounts, with TDS and GST',
   },
@@ -37,9 +43,9 @@ export const referRushWork: Work[] = [
     figure: '40 seconds, down from 3 minutes',
   },
   {
-    title: 'Portal and dashboard',
-    tools: 'Next.js, React',
-    detail: 'Dashboard load in tests:',
+    title: 'Brand dashboard',
+    tools: 'Next.js, TypeScript',
+    detail: 'First load in tests:',
     figure: '1.6 to 0.8 seconds',
   },
   {
@@ -47,9 +53,13 @@ export const referRushWork: Work[] = [
     tools: 'Shopify, Firebase',
     detail: 'An order that fails partway resumes by itself',
   },
-  {
-    title: 'Messaging',
-    tools: 'WhatsApp, Instagram',
-    detail: 'Order updates, and DMs to people who comment',
-  },
+]
+
+export const otherReferRushWork: Work[] = [
+  { title: 'Brand wallets and top-ups', tools: 'Razorpay' },
+  { title: 'WhatsApp order updates', tools: 'WhatsApp API' },
+  { title: 'Instagram auto-replies', tools: 'Instagram API' },
+  { title: 'Customer and affiliate search', tools: 'Typesense' },
+  { title: 'Affiliate import from CSV', tools: 'Cloud Tasks' },
+  { title: 'Signup form rewrite', tools: 'Shopify Liquid' },
 ]

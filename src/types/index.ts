@@ -20,8 +20,12 @@ export interface Fact {
   url?: string
 }
 
-export interface Work extends Fact {
+export interface Work {
+  title: string
   tools: string
+  detail?: string
+  /** The measured result, shown in bold after the detail. */
+  figure?: string
 }
 
 export interface Project {
