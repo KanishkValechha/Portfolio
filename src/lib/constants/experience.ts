@@ -39,7 +39,7 @@ export const referRushWork: Work[] = [
   {
     title: 'Brand dashboard',
     tools: 'Next.js, Tailwind',
-    detail: 'Redesigned nearly every screen in five weeks',
+    detail: 'Redesigned every screen with our CEO',
   },
   {
     title: 'Automatic retries',
