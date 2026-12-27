@@ -26,15 +26,26 @@ export const internships: Internship[] = [
 
 export const referRushWork: Work[] = [
   {
-    title: 'Affiliate portal',
-    tools: 'Next.js, React',
-    detail: 'Built the first version, later',
-    figure: 'cut its JS by 40%',
+    title: 'Payouts',
+    tools: 'Razorpay, Firestore',
+    detail: 'Built the whole engine, from wallet to bank account',
   },
   {
-    title: 'Payouts',
-    tools: 'Razorpay, Node.js',
-    detail: 'To UPI and bank accounts, with TDS and GST',
+    title: 'Affiliate portal',
+    tools: 'Next.js, React',
+    detail:
+      'Built the first version, from signup to earnings, and later cash-outs',
+  },
+  {
+    title: 'Brand dashboard',
+    tools: 'Next.js, Tailwind',
+    detail: 'Redesigned nearly every screen in five weeks',
+  },
+  {
+    title: 'Automatic retries',
+    tools: 'Pub/Sub, Firebase',
+    detail:
+      'Our main order function retries one-off errors itself, no engineer needed',
   },
   {
     title: 'CI and tests',
@@ -43,23 +54,19 @@ export const referRushWork: Work[] = [
     figure: '40 seconds, down from 3 minutes',
   },
   {
-    title: 'Brand dashboard',
-    tools: 'Next.js, TypeScript',
-    detail: 'First load in tests:',
-    figure: '1.6 to 0.8 seconds',
-  },
-  {
-    title: 'Order tracking',
-    tools: 'Shopify, Firebase',
-    detail: 'An order that fails partway resumes by itself',
+    title: 'Backend memory',
+    tools: 'Node.js, Google Cloud',
+    detail: 'Per cloud function, in tests:',
+    figure: '225 to 106 MB',
   },
 ]
 
 export const otherReferRushWork: Work[] = [
+  { title: 'TDS, GST and Form 16A', tools: 'Firebase' },
   { title: 'Brand wallets and top-ups', tools: 'Razorpay' },
-  { title: 'WhatsApp order updates', tools: 'WhatsApp API' },
-  { title: 'Instagram auto-replies', tools: 'Instagram API' },
+  { title: 'Live data migrations', tools: 'Firestore' },
+  { title: 'Daily order and payout audits', tools: 'Shopify API' },
   { title: 'Customer and affiliate search', tools: 'Typesense' },
-  { title: 'Affiliate import from CSV', tools: 'Cloud Tasks' },
-  { title: 'Signup form rewrite', tools: 'Shopify Liquid' },
+  { title: 'WhatsApp order updates', tools: 'WhatsApp API' },
+  { title: 'Portal login: 2.8 to 0.6 s in tests', tools: 'Next.js' },
 ]
