@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react'
 export default function ExternalLink({ href, ...props }: ComponentProps<'a'>) {
   const newTab = href?.startsWith('http') && {
     target: '_blank',
-    rel: 'noopener',
+    rel: 'noopener noreferrer',
   }
 
   return <a href={href} {...newTab} {...props} />

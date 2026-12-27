@@ -38,6 +38,7 @@ export default function ProjectPanel({ project, isOpen }: ProjectPanelProps) {
           preload="none"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
+          onError={() => setIsPlaying(false)}
           className={mediaClass}
         />
       ) : (

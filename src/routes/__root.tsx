@@ -3,6 +3,7 @@ import {
   Outlet,
   Scripts,
   createRootRoute,
+  useRouter,
 } from '@tanstack/react-router'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
@@ -43,12 +44,14 @@ export const Route = createRootRoute({
 })
 
 function RootComponent() {
+  const { history } = useRouter()
+
   useFocusOnNavigate()
 
   useEffect(() => {
     // Ad blockers often stop the download, and the site works without it.
-    startAnalytics().catch(() => {})
-  }, [])
+    startAnalytics(history).catch(() => {})
+  }, [history])
 
   return (
     <>
