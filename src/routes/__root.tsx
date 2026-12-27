@@ -46,7 +46,8 @@ function RootComponent() {
   useFocusOnNavigate()
 
   useEffect(() => {
-    void startAnalytics()
+    // Ad blockers often stop the download, and the site works without it.
+    startAnalytics().catch(() => {})
   }, [])
 
   return (

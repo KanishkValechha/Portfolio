@@ -28,9 +28,9 @@ const config = defineConfig(({ command }) => ({
     nitro({
       rollupConfig: { external: [/^@sentry\//] },
       routeRules: {
-        '/experience': { redirect: '/' },
-        '/skills': { redirect: '/' },
-        '/contact': { redirect: '/' },
+        '/experience': { redirect: { to: '/', status: 308 } },
+        '/skills': { redirect: { to: '/', status: 308 } },
+        '/contact': { redirect: { to: '/', status: 308 } },
       },
     }),
     tsconfigPaths({ projects: ['./tsconfig.json'] }),

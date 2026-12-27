@@ -15,7 +15,12 @@ export default function DetailPage({ title, children }: DetailPageProps) {
         to="/"
         className="text-soft hover:text-ink absolute top-[clamp(0.25rem,2vh,1.25rem)] left-[clamp(0.25rem,1.5vw,1.25rem)] flex h-11 items-center gap-1 px-3 transition-colors"
       >
-        <ChevronLeft size={18} strokeWidth={1.5} aria-hidden />
+        <ChevronLeft
+          size={18}
+          strokeWidth={1.5}
+          aria-hidden
+          className="-ml-1.5"
+        />
         Back
       </Link>
       <main className="flex-1 px-4 pt-(--detail-top) md:px-5">

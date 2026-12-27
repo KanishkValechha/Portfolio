@@ -18,18 +18,25 @@ const detailClass =
 interface LinkRowProps {
   to: LinkProps['to']
   name: string
+  headingLevel: 'h2' | 'h3'
   isCurrentJob?: boolean
   children: ReactNode
 }
 
-export function LinkRow({ to, name, isCurrentJob, children }: LinkRowProps) {
+export function LinkRow({
+  to,
+  name,
+  headingLevel: Heading,
+  isCurrentJob,
+  children,
+}: LinkRowProps) {
   return (
     <Link to={to} className={rowClass}>
-      <h3
+      <Heading
         className={`${nameClass} ${isCurrentJob ? 'font-semibold' : 'font-medium'}`}
       >
         {name}
-      </h3>
+      </Heading>
       <span
         className={`${detailClass} ${isCurrentJob ? 'text-ink' : 'text-soft'}`}
       >

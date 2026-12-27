@@ -26,7 +26,12 @@ function HomePage() {
           <h2 className="text-label text-soft mb-1 md:w-68 md:text-right">
             Work experience
           </h2>
-          <LinkRow to="/referrush" name="ReferRush" isCurrentJob>
+          <LinkRow
+            to="/referrush"
+            name="ReferRush"
+            headingLevel="h3"
+            isCurrentJob
+          >
             Founding engineer
           </LinkRow>
           {internships.map((internship) => (
@@ -34,10 +39,10 @@ function HomePage() {
           ))}
 
           <div className="mt-[calc(var(--home-gap)/2)]">
-            <LinkRow to="/projects" name="Projects">
+            <LinkRow to="/projects" name="Projects" headingLevel="h2">
               Going Once, Clippond and more
             </LinkRow>
-            <LinkRow to="/open-source" name="Open source">
+            <LinkRow to="/open-source" name="Open source" headingLevel="h2">
               Cap and T3 Code
             </LinkRow>
           </div>
