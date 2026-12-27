@@ -1,52 +1,37 @@
-export type Section = 'home' | 'skills' | 'experience' | 'projects' | 'contact'
-
-export interface PersonalInfo {
-  name: string
-  fullName: string
-  role: string
-  roles: string[]
-  bio: string
-  email: string
-}
-
-export interface SocialLink {
-  name: string
+export interface ExternalLink {
+  label: string
   url: string
 }
 
-export interface SkillGroup {
-  category: string
-  items: string[]
-}
-
-export interface ExperiencePosition {
-  role: string
-  period: string
-  description: string
-  technologies: string[]
-}
-
-export interface Experience {
-  role: string
+export interface Internship {
   company: string
+  role: string
+  shortRole: string
   period: string
-  description: string
-  technologies: string[]
-  link?: string
-  positions?: ExperiencePosition[]
+  summary: string
+  link: ExternalLink
+}
+
+export interface Fact {
+  title: string
+  detail: string
+  /** The measured result, shown in bold after the detail. */
+  figure?: string
+  url?: string
+}
+
+export interface FactSection {
+  title: string
+  facts: Fact[]
 }
 
 export interface Project {
-  title: string
-  description: string
+  id: string
+  name: string
+  summary: string
+  /** A still of the project. It is also the video's poster. */
   image: string
-  link: string
-  github: string
-  technologies: string[]
-}
-
-export interface Achievement {
-  title: string
-  desc: string
-  year: string
+  video?: string
+  mediaDescription: string
+  links: ExternalLink[]
 }

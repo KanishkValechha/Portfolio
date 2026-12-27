@@ -1,16 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { AnimatePresence } from 'motion/react'
-import ProjectsSection from '#/components/projects-section'
-import { projects } from '#/lib/constants'
+import DetailPage from '#/components/detail-page'
+import ProjectList from '#/components/project-list'
+import { pageTitle } from '#/lib/constants'
+import { projects } from '#/lib/constants/projects'
 
 export const Route = createFileRoute('/projects')({
+  head: () => ({ meta: [{ title: pageTitle('Projects') }] }),
   component: ProjectsPage,
 })
 
 function ProjectsPage() {
   return (
-    <AnimatePresence mode="wait">
-      <ProjectsSection key="projects" projects={projects} />
-    </AnimatePresence>
+    <DetailPage title="Projects">
+      <ProjectList projects={projects} />
+    </DetailPage>
   )
 }

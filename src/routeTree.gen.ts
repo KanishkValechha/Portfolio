@@ -9,15 +9,19 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SkillsRouteImport } from './routes/skills'
-import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as ExperienceRouteImport } from './routes/experience'
-import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OpenSourceRouteImport } from './routes/open-source'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ReferrushRouteImport } from './routes/referrush'
 
-const SkillsRoute = SkillsRouteImport.update({
-  id: '/skills',
-  path: '/skills',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpenSourceRoute = OpenSourceRouteImport.update({
+  id: '/open-source',
+  path: '/open-source',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -25,67 +29,60 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExperienceRoute = ExperienceRouteImport.update({
-  id: '/experience',
-  path: '/experience',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ReferrushRoute = ReferrushRouteImport.update({
+  id: '/referrush',
+  path: '/referrush',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/contact': typeof ContactRoute
-  '/experience': typeof ExperienceRoute
+  '/open-source': typeof OpenSourceRoute
   '/projects': typeof ProjectsRoute
-  '/skills': typeof SkillsRoute
+  '/referrush': typeof ReferrushRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/contact': typeof ContactRoute
-  '/experience': typeof ExperienceRoute
+  '/open-source': typeof OpenSourceRoute
   '/projects': typeof ProjectsRoute
-  '/skills': typeof SkillsRoute
+  '/referrush': typeof ReferrushRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/contact': typeof ContactRoute
-  '/experience': typeof ExperienceRoute
+  '/open-source': typeof OpenSourceRoute
   '/projects': typeof ProjectsRoute
-  '/skills': typeof SkillsRoute
+  '/referrush': typeof ReferrushRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/experience' | '/projects' | '/skills'
+  fullPaths: '/' | '/open-source' | '/projects' | '/referrush'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/experience' | '/projects' | '/skills'
-  id: '__root__' | '/' | '/contact' | '/experience' | '/projects' | '/skills'
+  to: '/' | '/open-source' | '/projects' | '/referrush'
+  id: '__root__' | '/' | '/open-source' | '/projects' | '/referrush'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ContactRoute: typeof ContactRoute
-  ExperienceRoute: typeof ExperienceRoute
+  OpenSourceRoute: typeof OpenSourceRoute
   ProjectsRoute: typeof ProjectsRoute
-  SkillsRoute: typeof SkillsRoute
+  ReferrushRoute: typeof ReferrushRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/skills': {
-      id: '/skills'
-      path: '/skills'
-      fullPath: '/skills'
-      preLoaderRoute: typeof SkillsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/open-source': {
+      id: '/open-source'
+      path: '/open-source'
+      fullPath: '/open-source'
+      preLoaderRoute: typeof OpenSourceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects': {
@@ -95,25 +92,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/experience': {
-      id: '/experience'
-      path: '/experience'
-      fullPath: '/experience'
-      preLoaderRoute: typeof ExperienceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/referrush': {
+      id: '/referrush'
+      path: '/referrush'
+      fullPath: '/referrush'
+      preLoaderRoute: typeof ReferrushRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -121,10 +104,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ContactRoute: ContactRoute,
-  ExperienceRoute: ExperienceRoute,
+  OpenSourceRoute: OpenSourceRoute,
   ProjectsRoute: ProjectsRoute,
-  SkillsRoute: SkillsRoute,
+  ReferrushRoute: ReferrushRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

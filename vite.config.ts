@@ -25,10 +25,17 @@ const config = defineConfig(({ command }) => ({
   },
   plugins: [
     devtools(),
-    nitro({ rollupConfig: { external: [/^@sentry\//] } }),
+    nitro({
+      rollupConfig: { external: [/^@sentry\//] },
+      routeRules: {
+        '/experience': { redirect: { to: '/', status: 308 } },
+        '/skills': { redirect: { to: '/', status: 308 } },
+        '/contact': { redirect: { to: '/', status: 308 } },
+      },
+    }),
     tsconfigPaths({ projects: ['./tsconfig.json'] }),
     tailwindcss(),
-    tanstackStart(),
+    tanstackStart({ prerender: { enabled: true } }),
     viteReact(),
   ],
 }))

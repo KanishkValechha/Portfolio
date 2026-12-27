@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { AnimatePresence } from 'motion/react'
-import HeroSection from '#/components/hero-section'
-import { personalInfo, socialLinks } from '#/lib/constants'
+import ContactLinks from '#/components/contact-links'
+import { InternshipRow, LinkRow } from '#/components/home-row'
+import { profile } from '#/lib/constants'
+import { internships } from '#/lib/constants/experience'
 
 export const Route = createFileRoute('/')({
   component: HomePage,
@@ -9,12 +10,45 @@ export const Route = createFileRoute('/')({
 
 function HomePage() {
   return (
-    <AnimatePresence mode="wait">
-      <HeroSection
-        key="home"
-        personalInfo={personalInfo}
-        socialLinks={socialLinks}
-      />
-    </AnimatePresence>
+    <>
+      <main className="ease-smooth flex-1 px-5 pt-(--home-top) transition-[padding] duration-300">
+        <h1
+          tabIndex={-1}
+          className="text-title text-center leading-[1.1] font-semibold tracking-[-0.035em]"
+        >
+          {profile.name}
+        </h1>
+        <p className="text-soft mx-auto mt-3 max-w-140 text-center text-balance">
+          {profile.intro}
+        </p>
+
+        <div className="ease-smooth mx-auto mt-(--home-gap) max-w-[27rem] transition-[margin] duration-300 md:w-[36rem] md:max-w-none">
+          <h2 className="text-label text-soft mb-1 md:w-68 md:text-right">
+            Work experience
+          </h2>
+          <LinkRow
+            to="/referrush"
+            name="ReferRush"
+            headingLevel="h3"
+            isCurrentJob
+          >
+            Founding engineer
+          </LinkRow>
+          {internships.map((internship) => (
+            <InternshipRow key={internship.company} internship={internship} />
+          ))}
+
+          <div className="mt-[calc(var(--home-gap)/2)]">
+            <LinkRow to="/projects" name="Projects" headingLevel="h2">
+              Going Once, Clippond and more
+            </LinkRow>
+            <LinkRow to="/open-source" name="Open source" headingLevel="h2">
+              Cap and T3 Code
+            </LinkRow>
+          </div>
+        </div>
+      </main>
+      <ContactLinks />
+    </>
   )
 }
