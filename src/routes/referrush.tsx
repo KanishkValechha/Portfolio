@@ -15,16 +15,19 @@ function ReferRushPage() {
     <DetailPage title="ReferRush">
       <div className="mx-auto max-w-164 max-md:pb-6">
         <p className="text-soft mt-2 text-center text-balance md:mt-3">
-          Referral and affiliate programs for Shopify brands. I've led tech as{' '}
-          <b className="text-ink font-medium">founding engineer</b> since August
-          2025, after five months as an intern.
+          Referral and affiliate programs for Shopify brands
+          <br />
+          Intern, then <b className="text-ink font-medium">
+            founding engineer
+          </b>{' '}
+          since Aug 2025
         </p>
         <WorkList work={referRushWork} />
         <p className="text-soft mt-(--work-gap) flex justify-between gap-x-6 *:py-1.5">
           <ExternalLink href="https://referrush.com/" className="text-link">
             referrush.com
           </ExternalLink>
-          <span>I've merged over 430 pull requests</span>
+          <span>430+ pull requests merged</span>
         </p>
       </div>
     </DetailPage>
