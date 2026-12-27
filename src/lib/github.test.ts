@@ -88,15 +88,48 @@ test('fetches one page at a time, and says when there are more', async () => {
   expect(github).toHaveBeenCalledTimes(2)
 })
 
-test('finds a pinned pull request on a later page', async () => {
-  pagedResults()
+test('looks up an older pinned pull request by its link', async () => {
+  github
+    .mockResolvedValueOnce(results([item(300)], { total_count: 201 }))
+    .mockResolvedValueOnce(
+      Response.json({
+        title: 'fix: an old one',
+        state: 'closed',
+        merged_at: '2026-12-18T05:47:49Z',
+      }),
+    )
   const pinnedUrl = item(3).html_url
 
-  const { pullRequests } = await fetchPullRequests(1, [pinnedUrl])
-  expect(pullRequests.map(({ url }) => url)).toEqual([
-    item(1).html_url,
+  const { pullRequests } = await fetchPullRequests(1, [
+    item(300).html_url,
     pinnedUrl,
   ])
+  expect(pullRequests[1]).toEqual({
+    title: 'An old one',
+    url: pinnedUrl,
+    status: 'merged',
+  })
+  expect(github).toHaveBeenCalledTimes(2)
+  expect(github.mock.calls[1][0]).toBe(
+    'https://api.github.com/repos/someone/project/pulls/3',
+  )
+})
+
+test('leaves out a pinned pull request that is gone', async () => {
+  github
+    .mockResolvedValueOnce(results([item(2)]))
+    .mockResolvedValueOnce(new Response('{}', { status: 404 }))
+
+  const { pullRequests } = await fetchPullRequests(1, [item(1).html_url])
+  expect(pullRequests).toHaveLength(1)
+})
+
+test('throws when GitHub refuses to look up a pinned pull request', async () => {
+  github
+    .mockResolvedValueOnce(results([item(2)]))
+    .mockResolvedValueOnce(new Response('{}', { status: 403 }))
+
+  await expect(fetchPullRequests(1, [item(1).html_url])).rejects.toThrow('403')
 })
 
 test.each([
