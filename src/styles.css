@@ -28,23 +28,16 @@
   --page-bottom: clamp(0.5rem, 4vh, 2.5rem);
 
   --detail-top: clamp(2.75rem, 9vh - 0.75rem, 6rem);
-  --facts-top: clamp(0.5rem, 5vh - 1.5rem, 3rem);
-  --facts-gap: clamp(0.2rem, 2.6vh - 0.7rem, 1.25rem);
-  --facts-section-gap: clamp(0.5rem, 4vh - 0.75rem, 2rem);
-  --note-top: clamp(0rem, 3vh - 0.875rem, 1.5rem);
-  --note-link-padding: 0.5rem;
   --projects-top: clamp(1.25rem, 7vh - 1.25rem, 3.5rem);
   --lists-top: clamp(1.25rem, 5vh - 0.5rem, 3rem);
   --lists-gap: clamp(1.5rem, 5vh - 0.75rem, 3rem);
+  --work-top: clamp(1rem, 5vh - 1.25rem, 2.5rem);
+  --work-gap: clamp(0.65rem, 4vh - 1.25rem, 1.75rem);
 }
 
 @media (width >= 48rem) {
   :root {
     --detail-top: clamp(3rem, 13vh - 1.4rem, 8rem);
-    --facts-top: clamp(1rem, 6vh - 1.25rem, 3.25rem);
-    --facts-gap: clamp(0.3rem, 2.1vh - 0.45rem, 1.1rem);
-    --facts-section-gap: clamp(0rem, 2vh - 0.5rem, 1rem);
-    --note-top: clamp(0.5rem, 5vh - 1.25rem, 2.25rem);
   }
 }
 
@@ -60,8 +53,6 @@
 @media (height <= 46rem) {
   :root {
     --detail-top: 1.25rem;
-    --note-top: 0.125rem;
-    --note-link-padding: 0.25rem;
   }
 
   @media (width >= 48rem) {

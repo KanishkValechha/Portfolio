@@ -1,4 +1,4 @@
-import type { FactSection, Internship } from '#/types'
+import type { Internship, Work } from '#/types'
 
 export const internships: Internship[] = [
   {
@@ -24,37 +24,37 @@ export const internships: Internship[] = [
   },
 ]
 
-export const referRushWork: FactSection[] = [
+export const referRushWork: Work[] = [
   {
-    title: "What I've built",
-    facts: [
-      {
-        title: 'Payouts',
-        detail: 'UPI and bank payouts for customer commissions',
-      },
-      { title: 'Orders', detail: 'Sales tracking that credits the referrer' },
-      {
-        title: 'Affiliate dashboard',
-        detail: 'Where brands invite and reward affiliates',
-      },
-      {
-        title: 'Affiliate portal',
-        detail: 'Where affiliates see their sales and cash out',
-      },
-      {
-        title: 'Wallets',
-        detail: 'Where brands add money and see where it goes',
-      },
-      { title: 'Tax', detail: 'TDS deductions, GST invoices and Form 16A' },
-      { title: 'Messaging', detail: 'WhatsApp updates and auto Instagram DMs' },
-      {
-        title: 'Shopify popup',
-        detail: "Signup popups that match each brand's store",
-      },
-      {
-        title: 'Testing',
-        detail: 'Payout tests that run on every pull request',
-      },
-    ],
+    title: 'Payouts and wallets',
+    tools: 'Razorpay, Node.js, Cloud Tasks',
+    detail:
+      'I built Razorpay payouts to UPI and bank accounts, the wallets brands pay from, the TDS deductions and the GST invoices.',
+  },
+  {
+    title: 'CI and tests',
+    tools: 'GitHub Actions, Vitest, Blacksmith',
+    detail:
+      'I set up CI for our backend, dashboard and portal, and wrote the payout tests. The backend now runs three times as many tests, in',
+    figure: '40 seconds instead of 3 minutes.',
+  },
+  {
+    title: 'Portal and dashboard',
+    tools: 'Next.js, React, TypeScript',
+    detail:
+      "I built most of the affiliate portal and much of the brand dashboard, then halved the dashboard's first load in tests,",
+    figure: 'from 1.6 to 0.8 seconds.',
+  },
+  {
+    title: 'Order tracking',
+    tools: 'Shopify, Firebase, Pub/Sub',
+    detail:
+      'I rebuilt how Shopify sales are credited to referrers. An order that fails partway now resumes where it stopped.',
+  },
+  {
+    title: 'Messaging',
+    tools: 'WhatsApp and Instagram APIs',
+    detail:
+      'I built WhatsApp order updates and automatic Instagram DMs to commenters.',
   },
 ]
