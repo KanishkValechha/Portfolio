@@ -42,8 +42,14 @@ function HomePage() {
             <LinkRow to="/projects" name="Projects" headingLevel="h2">
               Going Once, Clippond and more
             </LinkRow>
-            <LinkRow to="/open-source" name="Open source" headingLevel="h2">
-              Cap and T3 Code
+            {/* The first visit in a while gets an old list and starts a refresh, so ask early. */}
+            <LinkRow
+              to="/open-source"
+              name="Open source"
+              headingLevel="h2"
+              preload="render"
+            >
+              My pull requests
             </LinkRow>
           </div>
         </div>

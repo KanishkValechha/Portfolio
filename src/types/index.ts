@@ -35,3 +35,14 @@ export interface Project {
   mediaDescription: string
   links: ExternalLink[]
 }
+
+export interface PullRequest {
+  title: string
+  url: string
+  status: 'merged' | 'open' | 'closed'
+}
+
+export interface PullRequestPage {
+  pullRequests: PullRequest[]
+  hasMore: boolean
+}
