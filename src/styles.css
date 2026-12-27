@@ -34,7 +34,8 @@
   --note-top: clamp(0rem, 3vh - 0.875rem, 1.5rem);
   --note-link-padding: 0.5rem;
   --projects-top: clamp(1.25rem, 7vh - 1.25rem, 3.5rem);
-  --recent-top: clamp(1.5rem, 5vh - 0.75rem, 3rem);
+  --lists-top: clamp(1.25rem, 5vh - 0.5rem, 3rem);
+  --lists-gap: clamp(1.5rem, 5vh - 0.75rem, 3rem);
 }
 
 @media (width >= 48rem) {

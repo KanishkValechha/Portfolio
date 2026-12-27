@@ -1,13 +1,7 @@
-import type { ReactNode } from 'react'
 import ExternalLink from '#/components/external-link'
 import type { FactSection } from '#/types'
 
-interface FactListProps {
-  sections: FactSection[]
-  children?: ReactNode
-}
-
-export default function FactList({ sections, children }: FactListProps) {
+export default function FactList({ sections }: { sections: FactSection[] }) {
   return (
     <div className="mt-(--facts-top) text-center md:grid md:grid-cols-[auto_auto] md:justify-center md:gap-x-8 md:gap-y-(--facts-gap) md:text-left">
       {sections.map(({ title, facts }) => (
@@ -39,16 +33,12 @@ export default function FactList({ sections, children }: FactListProps) {
                       {fact.figure}
                     </b>
                   )}
-                  {fact.note && (
-                    <span className="block text-[0.9375rem]">{fact.note}</span>
-                  )}
                 </dd>
               </div>
             ))}
           </dl>
         </section>
       ))}
-      {children}
     </div>
   )
 }

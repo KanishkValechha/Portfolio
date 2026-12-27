@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import DetailPage from '#/components/detail-page'
-import FactList from '#/components/fact-list'
-import PullRequestNumber from '#/components/pull-request-number'
-import RecentPullRequests from '#/components/recent-pull-requests'
+import {
+  PullRequestList,
+  PullRequestLists,
+} from '#/components/pull-request-list'
 import { pageTitle } from '#/lib/constants'
 import { pinnedPullRequests } from '#/lib/constants/open-source'
-import { repoName } from '#/lib/github'
 import { applyLoaderStatus, loadPullRequests } from '#/lib/pull-requests'
 
 export const Route = createFileRoute('/open-source')({
@@ -17,31 +17,35 @@ export const Route = createFileRoute('/open-source')({
 
 function OpenSourcePage() {
   const pullRequests = Route.useLoaderData() ?? []
-  const pinnedUrls = pinnedPullRequests.map(({ url }) => url)
-  const recent = pullRequests.filter(
-    ({ url, status }) => status !== 'closed' && !pinnedUrls.includes(url),
-  )
-  const pinned = pinnedPullRequests.map((fact) => ({
-    ...fact,
-    note: (
+  const pinned = pinnedPullRequests.map(({ title, detail, figure, url }) => ({
+    title,
+    url,
+    status: pullRequests.find((pullRequest) => pullRequest.url === url)?.status,
+    description: (
       <>
-        <PullRequestNumber
-          url={fact.url}
-          status={pullRequests.find(({ url }) => url === fact.url)?.status}
-        />{' '}
-        {repoName(fact.url)}
+        {detail}{' '}
+        {figure && (
+          <b className="text-ink font-medium whitespace-nowrap">{figure}</b>
+        )}
       </>
     ),
   }))
+  const pinnedUrls = pinned.map(({ url }) => url)
+  const recent = pullRequests.filter(
+    ({ url, status }) => status !== 'closed' && !pinnedUrls.includes(url),
+  )
 
   return (
     <DetailPage title="Open source">
       <p className="text-soft mt-1 text-center md:mt-3">
         Pull requests I've made to other people's projects
       </p>
-      <FactList sections={[{ title: 'Pinned', facts: pinned }]}>
-        {recent.length > 0 && <RecentPullRequests pullRequests={recent} />}
-      </FactList>
+      <PullRequestLists>
+        <PullRequestList title="Pinned" pullRequests={pinned} />
+        {recent.length > 0 && (
+          <PullRequestList title="Recent" pullRequests={recent} />
+        )}
+      </PullRequestLists>
     </DetailPage>
   )
 }
