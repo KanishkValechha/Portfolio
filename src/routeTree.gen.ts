@@ -9,19 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ReferrushRouteImport } from './routes/referrush'
-import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as OpenSourceRouteImport } from './routes/open-source'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OpenSourceRouteImport } from './routes/open-source'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ReferrushRouteImport } from './routes/referrush'
 
-const ReferrushRoute = ReferrushRouteImport.update({
-  id: '/referrush',
-  path: '/referrush',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsRoute = ProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OpenSourceRoute = OpenSourceRouteImport.update({
@@ -29,9 +24,14 @@ const OpenSourceRoute = OpenSourceRouteImport.update({
   path: '/open-source',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferrushRoute = ReferrushRouteImport.update({
+  id: '/referrush',
+  path: '/referrush',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -71,18 +71,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/referrush': {
-      id: '/referrush'
-      path: '/referrush'
-      fullPath: '/referrush'
-      preLoaderRoute: typeof ReferrushRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects': {
-      id: '/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/open-source': {
@@ -92,11 +85,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpenSourceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/referrush': {
+      id: '/referrush'
+      path: '/referrush'
+      fullPath: '/referrush'
+      preLoaderRoute: typeof ReferrushRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

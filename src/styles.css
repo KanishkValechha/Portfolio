@@ -136,11 +136,6 @@ details[open]::details-content {
   mix-blend-mode: normal;
 }
 
-/* Keeps the page clickable while the circle spreads. */
-::view-transition {
-  pointer-events: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-new(root) {
     animation: spread 0.7s cubic-bezier(0.45, 0, 0.2, 1);
