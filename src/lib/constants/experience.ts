@@ -26,9 +26,10 @@ export const internships: Internship[] = [
 
 export const referRushWork: Work[] = [
   {
-    title: 'Payouts',
+    title: 'Payout engine',
     tools: 'Razorpay, Firestore',
-    detail: 'Built the whole engine, from wallet to bank account',
+    detail:
+      'Built the system that pays people for the sales they refer: brand wallets, claims, tax, and transfers to UPI or bank',
   },
   {
     title: 'Affiliate portal',
@@ -63,7 +64,6 @@ export const referRushWork: Work[] = [
 
 export const otherReferRushWork: Work[] = [
   { title: 'TDS, GST and Form 16A', tools: 'Firebase' },
-  { title: 'Brand wallets and top-ups', tools: 'Razorpay' },
   { title: 'Live data migrations', tools: 'Firestore' },
   { title: 'Daily order and payout audits', tools: 'Shopify API' },
   { title: 'Customer and affiliate search', tools: 'Typesense' },
