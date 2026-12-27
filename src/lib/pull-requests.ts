@@ -30,6 +30,8 @@ export const loadPullRequests = createIsomorphicFn()
 /** Pages ignore the status that their loader sets, so this applies it. */
 export const applyLoaderStatus = createMiddleware().server(async ({ next }) => {
   const { response } = await next()
+  // Keeps the router's own errors and redirects, which skip the loader.
+  if (response.status !== 200) return response
   return new Response(response.body, {
     status: getResponseStatus(),
     headers: response.headers,
