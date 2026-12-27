@@ -9,6 +9,12 @@ bun install
 bun dev
 ```
 
+# Open source page
+
+- **Pinned pull requests:** edit `src/lib/constants/open-source.ts`. Whether each one is merged comes from GitHub.
+- **Recent pull requests:** loaded from GitHub. Vercel caches them for ten minutes, set in `vite.config.ts`.
+- **`GITHUB_TOKEN` (optional):** GitHub limits searches by IP address, and Vercel's addresses are shared. A token gives the site its own limit. Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) with "Public repositories" access and no other permissions, then add it to the project's environment variables on Vercel and redeploy.
+
 # Building For Production
 
 To build this application for production:

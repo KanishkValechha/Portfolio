@@ -20,6 +20,7 @@ interface LinkRowProps {
   name: string
   headingLevel: 'h2' | 'h3'
   isCurrentJob?: boolean
+  preload?: LinkProps['preload']
   children: ReactNode
 }
 
@@ -28,10 +29,11 @@ export function LinkRow({
   name,
   headingLevel: Heading,
   isCurrentJob,
+  preload,
   children,
 }: LinkRowProps) {
   return (
-    <Link to={to} className={rowClass}>
+    <Link to={to} preload={preload} className={rowClass}>
       <Heading
         className={`${nameClass} ${isCurrentJob ? 'font-semibold' : 'font-medium'}`}
       >

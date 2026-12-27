@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 export interface ExternalLink {
   label: string
   url: string
@@ -17,6 +19,8 @@ export interface Fact {
   detail: string
   /** The measured result, shown in bold after the detail. */
   figure?: string
+  /** A smaller line under the detail. */
+  note?: ReactNode
   url?: string
 }
 
@@ -34,4 +38,10 @@ export interface Project {
   video?: string
   mediaDescription: string
   links: ExternalLink[]
+}
+
+export interface PullRequest {
+  title: string
+  url: string
+  status: 'merged' | 'open' | 'closed'
 }
