@@ -20,9 +20,12 @@ export interface Fact {
   url?: string
 }
 
-export interface FactSection {
+export interface Work {
   title: string
-  facts: Fact[]
+  tools: string
+  detail?: string
+  /** The measured result, shown in bold after the detail. */
+  figure?: string
 }
 
 export interface Project {

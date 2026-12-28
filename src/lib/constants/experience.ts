@@ -1,4 +1,4 @@
-import type { FactSection, Internship } from '#/types'
+import type { Internship, Work } from '#/types'
 
 export const internships: Internship[] = [
   {
@@ -24,37 +24,60 @@ export const internships: Internship[] = [
   },
 ]
 
-export const referRushWork: FactSection[] = [
+export const referRushWork: Work[] = [
   {
-    title: "What I've built",
-    facts: [
-      {
-        title: 'Payouts',
-        detail: 'UPI and bank payouts for customer commissions',
-      },
-      { title: 'Orders', detail: 'Sales tracking that credits the referrer' },
-      {
-        title: 'Affiliate dashboard',
-        detail: 'Where brands invite and reward affiliates',
-      },
-      {
-        title: 'Affiliate portal',
-        detail: 'Where affiliates see their sales and cash out',
-      },
-      {
-        title: 'Wallets',
-        detail: 'Where brands add money and see where it goes',
-      },
-      { title: 'Tax', detail: 'TDS deductions, GST invoices and Form 16A' },
-      { title: 'Messaging', detail: 'WhatsApp updates and auto Instagram DMs' },
-      {
-        title: 'Shopify popup',
-        detail: "Signup popups that match each brand's store",
-      },
-      {
-        title: 'Testing',
-        detail: 'Payout tests that run on every pull request',
-      },
-    ],
+    title: 'Payout engine',
+    tools: 'Razorpay, Firestore',
+    detail:
+      'Built the system that pays people for the sales they refer: brand wallets, claims, tax, and transfers to UPI or bank',
   },
+  {
+    title: 'Affiliate portal',
+    tools: 'Next.js, React',
+    detail:
+      'Built the first version, from signup to earnings, and later cash-outs',
+  },
+  {
+    title: 'Brand dashboard',
+    tools: 'Next.js, Tailwind',
+    detail: 'Redesigned every screen with our CEO',
+  },
+  {
+    title: 'Automatic retries',
+    tools: 'Pub/Sub, Firebase',
+    detail:
+      'Our main order function retries one-off errors itself, no engineer needed',
+  },
+  {
+    title: 'CI and tests',
+    tools: 'GitHub Actions, Vitest',
+    detail: '3x the tests in',
+    figure: '40 seconds, down from 3 minutes',
+  },
+  {
+    title: 'Backend memory',
+    tools: 'Node.js, Google Cloud',
+    detail: 'Per cloud function, in tests:',
+    figure: '225 to 106 MB',
+  },
+]
+
+export const otherReferRushWork: Work[] = [
+  { title: 'TDS, GST and Form 16A', tools: 'Firebase' },
+  { title: 'Live data migrations', tools: 'Firestore' },
+  { title: 'Daily order and payout audits', tools: 'Shopify API' },
+  { title: 'Portal sessions and access checks', tools: 'JWT' },
+  { title: 'Rewards cancelled on refunds', tools: 'Shopify API' },
+  { title: 'Bulk reward updates', tools: 'Cloud Tasks' },
+  { title: 'Affiliate import from CSV', tools: 'Cloud Tasks' },
+  { title: 'Bulk invoice downloads', tools: 'pdf-lib' },
+  { title: 'Customer and affiliate search', tools: 'Typesense' },
+  { title: 'Affiliate analytics', tools: 'ClickHouse' },
+  { title: 'WhatsApp order updates', tools: 'WhatsApp API' },
+  { title: 'Low balance alerts', tools: 'Resend' },
+  { title: 'Branded QR codes', tools: 'React' },
+  { title: 'Signup form rewrite', tools: 'Shopify Liquid' },
+  { title: 'Dashboard lint: 28 to 1.1 s', tools: 'oxlint, Bun' },
+  { title: 'Dashboard load: 1.6 to 0.8 s in tests', tools: 'Next.js' },
+  { title: 'Portal login: 2.8 to 0.6 s in tests', tools: 'Next.js' },
 ]
