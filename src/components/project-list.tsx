@@ -12,7 +12,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
 
   return (
     <ul
-      className="mx-auto mt-(--projects-top) max-w-[clamp(21.5rem,160vh-43rem,27rem)] md:grid md:max-w-none md:grid-cols-[11rem_max(16rem,min(36rem,100vw-18rem,(100vh-21rem)*1.6))] md:justify-center md:gap-x-12"
+      className="mx-auto mt-(--projects-top) max-w-[clamp(21.5rem,160vh-43rem,27rem)] md:grid md:max-w-none md:grid-cols-[11rem_max(16rem,min(36rem,100vw-18rem,(100vh-22.75rem)*1.6))] md:justify-center md:gap-x-12"
       style={{ gridTemplateRows: `repeat(${projects.length}, auto) 1fr` }}
     >
       {projects.map((project) => {
