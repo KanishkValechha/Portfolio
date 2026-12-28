@@ -4,6 +4,12 @@ import goingOnceVideo from '#/assets/projects/going-once.mp4'
 import healthDomeImage from '#/assets/projects/health-dome.webp'
 import leetWithGitImage from '#/assets/projects/leetwithgit.webp'
 import leetWithGitVideo from '#/assets/projects/leetwithgit.mp4'
+import orbitImage from '#/assets/projects/orbit.webp'
+import orbitVideo from '#/assets/projects/orbit.mp4'
+import paeImage from '#/assets/projects/pae.webp'
+import paeVideo from '#/assets/projects/pae.mp4'
+import stockTrailImage from '#/assets/projects/stocktrail.webp'
+import stockTrailVideo from '#/assets/projects/stocktrail.mp4'
 import talqImage from '#/assets/projects/talq.webp'
 import talqVideo from '#/assets/projects/talq.mp4'
 import type { Project } from '#/types'
@@ -36,6 +42,33 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'stocktrail',
+    name: 'StockTrail',
+    summary:
+      'Tracks warehouse stock on a phone or laptop: what came in, what went out and what is left.',
+    image: stockTrailImage,
+    video: stockTrailVideo,
+    mediaDescription:
+      'StockTrail: 40 packs of glasses go out, and the entry appears in the history',
+    links: [{ label: 'Open it', url: 'https://stocktrail.kanishk.sh' }],
+  },
+  {
+    id: 'pae',
+    name: 'PAE',
+    summary:
+      'Reads your skin tone from a photo and recommends clothes in colours that suit it.',
+    image: paeImage,
+    video: paeVideo,
+    mediaDescription:
+      'PAE: a photo is uploaded, the skin tone is measured and matching clothes are listed',
+    links: [
+      {
+        label: 'Code',
+        url: 'https://github.com/KanishkValechha/Personalised-Attire-Recommendation-System',
+      },
+    ],
+  },
+  {
     id: 'leetwithgit',
     name: 'LeetWithGit',
     summary:
@@ -60,6 +93,17 @@ export const projects: Project[] = [
       { label: 'Open it', url: 'https://talq-sand.vercel.app' },
       { label: 'Code', url: 'https://github.com/KanishkValechha/talq' },
     ],
+  },
+  {
+    id: 'orbit',
+    name: 'Orbit',
+    summary:
+      'A JavaScript and TypeScript playground in the browser, with a console and live preview.',
+    image: orbitImage,
+    video: orbitVideo,
+    mediaDescription:
+      'Orbit: changing a number in the code adds planets to the live preview',
+    links: [{ label: 'Code', url: 'https://github.com/KanishkValechha/Orbit' }],
   },
   {
     id: 'health-dome',
