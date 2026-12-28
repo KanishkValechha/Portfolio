@@ -11,7 +11,7 @@ interface ProjectPanelProps {
 }
 
 export default function ProjectPanel({ project, isOpen }: ProjectPanelProps) {
-  const { image, video, mediaDescription, summary, links } = project
+  const { image, video, mediaDescription, summary, tools, links } = project
   const videoRef = useRef<HTMLVideoElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
 
@@ -25,7 +25,7 @@ export default function ProjectPanel({ project, isOpen }: ProjectPanelProps) {
   }, [isOpen])
 
   return (
-    <div className="overflow-hidden p-px">
+    <div className="relative overflow-hidden p-px">
       {video ? (
         <video
           ref={videoRef}
@@ -50,6 +50,10 @@ export default function ProjectPanel({ project, isOpen }: ProjectPanelProps) {
         />
       )}
       <p className="mt-2.5 md:mt-3.5">{summary}</p>
+      <p className="text-soft mt-1 text-[0.9375rem]">
+        <span className="sr-only">Built with </span>
+        {tools}
+      </p>
       <div className="text-soft flex gap-6 pb-3 *:py-1.5 md:pb-0">
         {links.map(({ label, url }) => (
           <ExternalLink key={label} href={url} className="text-link">

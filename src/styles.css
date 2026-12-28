@@ -28,7 +28,7 @@
   --page-bottom: clamp(0.5rem, 4vh, 2.5rem);
 
   --detail-top: clamp(2.75rem, 9vh - 0.75rem, 6rem);
-  --projects-top: clamp(1.25rem, 7vh - 1.25rem, 3.5rem);
+  --projects-top: clamp(1.25rem, 7vh - 2.4rem, 3.5rem);
   --lists-top: clamp(1.25rem, 5vh - 0.5rem, 3rem);
   --lists-gap: clamp(1.5rem, 5vh - 0.75rem, 3rem);
   --work-top: 2.25rem;
@@ -38,6 +38,7 @@
 @media (width >= 48rem) {
   :root {
     --detail-top: clamp(3rem, 13vh - 1.4rem, 8rem);
+    --projects-top: clamp(1.25rem, 7vh - 1.25rem, 3.5rem);
     --work-top: clamp(1.25rem, 4vh - 0.5rem, 2.75rem);
     --work-gap: clamp(0.75rem, 2.5vh - 0.4rem, 1.5rem);
   }

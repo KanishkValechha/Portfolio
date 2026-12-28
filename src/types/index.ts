@@ -32,6 +32,7 @@ export interface Project {
   id: string
   name: string
   summary: string
+  tools: string
   /** A still of the project. It is also the video's poster. */
   image: string
   video?: string
