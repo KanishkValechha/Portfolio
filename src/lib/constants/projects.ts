@@ -42,21 +42,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'stocktrail',
-    name: 'StockTrail',
-    summary:
-      'Tracks warehouse stock on a phone or laptop: what came in, what went out and what is left.',
-    image: stockTrailImage,
-    video: stockTrailVideo,
-    mediaDescription:
-      'StockTrail: 40 packs of glasses go out, and the entry appears in the history',
-    links: [{ label: 'Open it', url: 'https://stocktrail.kanishk.sh' }],
-  },
-  {
     id: 'pae',
     name: 'PAE',
     summary:
-      'Reads your skin tone from a photo and recommends clothes in colours that suit it.',
+      'Upload a photo and it picks clothes that suit your skin tone, from 2,335 products I scraped and analysed from scratch.',
     image: paeImage,
     video: paeVideo,
     mediaDescription:
@@ -82,6 +71,28 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'stocktrail',
+    name: 'StockTrail',
+    summary:
+      'Log stock in and out from your phone, and always know what is left in the warehouse.',
+    image: stockTrailImage,
+    video: stockTrailVideo,
+    mediaDescription:
+      'StockTrail: 40 packs of glasses go out, and the entry appears in the history',
+    links: [{ label: 'Open it', url: 'https://stocktrail.kanishk.sh' }],
+  },
+  {
+    id: 'orbit',
+    name: 'Orbit',
+    summary:
+      'Write JavaScript or TypeScript in the browser, run it and see the result beside it.',
+    image: orbitImage,
+    video: orbitVideo,
+    mediaDescription:
+      'Orbit: changing a number in the code adds planets to the live preview',
+    links: [{ label: 'Code', url: 'https://github.com/KanishkValechha/Orbit' }],
+  },
+  {
     id: 'talq',
     name: 'Talq',
     summary:
@@ -93,17 +104,6 @@ export const projects: Project[] = [
       { label: 'Open it', url: 'https://talq-sand.vercel.app' },
       { label: 'Code', url: 'https://github.com/KanishkValechha/talq' },
     ],
-  },
-  {
-    id: 'orbit',
-    name: 'Orbit',
-    summary:
-      'A JavaScript and TypeScript playground in the browser, with a console and live preview.',
-    image: orbitImage,
-    video: orbitVideo,
-    mediaDescription:
-      'Orbit: changing a number in the code adds planets to the live preview',
-    links: [{ label: 'Code', url: 'https://github.com/KanishkValechha/Orbit' }],
   },
   {
     id: 'health-dome',
